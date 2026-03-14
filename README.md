@@ -138,6 +138,8 @@ docker-compose run plot
 # Outputs reward_comparison.png in the project root
 ```
 
+Tip: Run `python generate_assets.py` to execute the full training/evaluation/plot pipeline end-to-end.
+
 #### Running locally (without Docker)
 
 ```bash
