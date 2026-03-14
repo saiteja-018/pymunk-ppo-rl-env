@@ -2,7 +2,7 @@
 
 A physics-based RL environment where a PPO agent learns to balance two poles
 stacked on a cart moving along a horizontal track.  Built from scratch with
-**pymunk** (2-D physics), **pygame** (visualisation) and **stable-baselines3**
+**pymunk** (2-D physics), **pygame** (visualization) and **stable-baselines3**
 (PPO training).
 
 ---
