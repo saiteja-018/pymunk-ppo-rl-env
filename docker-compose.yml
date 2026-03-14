@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+
+  train:
+    build: .
+    volumes:
+      - .:/app
+    command: python train.py --timesteps 200000 --reward_type shaped --save_path models/ppo_model.zip
+    environment:
+      - SDL_VIDEODRIVER=dummy
+
+  train-baseline:
+    build: .
+    volumes:
+      - .:/app
+    command: python train.py --timesteps 200000 --reward_type baseline --save_path models/ppo_baseline.zip
+    environment:
+      - SDL_VIDEODRIVER=dummy
+
+  evaluate:
+    build: .
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - .:/app
+    command: python evaluate.py --model_path models/ppo_model.zip
+
+  plot:
+    build: .
+    volumes:
+      - .:/app
+    command: python plot_rewards.py
+    environment:
+      - SDL_VIDEODRIVER=dummy

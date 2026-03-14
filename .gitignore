@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+models/
+logs/
+media/*
+!media/agent_initial.gif
+!media/agent_final.gif
+*.egg-info/
+dist/
+build/
